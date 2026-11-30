@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0d0a08" />
+    <meta name="description" content="Faliz Shooting: an intense browser FPS. Hold the container port through eight waves, build style with headshots and movement kills, upgrade your loadout, and defeat the Warden." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Faliz Shooting" />
+    <meta property="og:description" content="Eight waves. One Warden. Kill with style to survive." />
+    <meta property="og:image" content="/assets/ui/title_bg.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Faliz Shooting" />
+    <meta name="twitter:description" content="Eight waves. One Warden. Kill with style to survive." />
+    <meta name="twitter:image" content="/assets/ui/title_bg.webp" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preload" href="./assets/ui/loading_bg.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="./fonts/ChakraPetch-700.latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/Figtree-VF.subset.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      html,body{background:#0d0a08;height:100%;margin:0;overflow:hidden}
+      #boot-ph{filter:blur(10px);background:#0d0a08 url(./assets/ui/loading_bg_tiny.webp) 50%/cover;position:fixed;inset:0;transform:scale(1.05)}
+      #faliz-credits{position:fixed;z-index:10000;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));color:#f4efe6;font-family:Figtree,system-ui,sans-serif;pointer-events:none}
+      #faliz-credits button,#faliz-credits a{pointer-events:auto}
+      #faliz-credits .trigger{border:1px solid #c97735;border-radius:999px;padding:10px 15px;background:rgba(18,13,10,.94);color:#ffd49b;font:700 12px/1 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 24px #0009}
+      #faliz-credits .panel{display:none;width:min(330px,calc(100vw - 36px));margin-bottom:10px;padding:17px;border:1px solid #7e5031;border-radius:12px;background:rgba(16,13,12,.97);box-shadow:0 15px 45px #000b}
+      #faliz-credits[data-open="true"] .panel{display:block}
+      #faliz-credits .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+      #faliz-credits h2{margin:0;color:#ffbd71;font:700 18px/1.2 "Chakra Petch",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+      #faliz-credits p{margin:5px 0 13px;color:#e4d9ce;font-size:13px}
+      #faliz-credits .close{border:0;background:transparent;color:#cab6a5;font-size:20px;line-height:1;cursor:pointer}
+      #faliz-credits .links{display:flex;flex-wrap:wrap;gap:7px}
+      #faliz-credits .links a{border:1px solid #554237;border-radius:5px;padding:7px 9px;color:#f6dfc7;text-decoration:none;font-size:12px}
+      #faliz-credits .links a:hover,#faliz-credits .links a:focus-visible{border-color:#ff9d42;color:#ffbd71}
+      #faliz-credits .fine{margin:12px 0 0;color:#9d8e82;font-size:10px}
+    </style>
+    <script type="module" crossorigin src="./assets/index-C7rg9sdK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B-8-1bIf.css">
+    <title>Faliz Shooting</title>
+  </head>
+  <body>
+    <div id="boot-ph"></div>
+    <canvas id="game"></canvas>
+    <div id="ui"></div>
+    <aside id="faliz-credits" aria-label="Developer credits and social links" data-open="false">
+      <section class="panel" id="faliz-credits-panel" aria-labelledby="faliz-credits-title">
+        <div class="top"><div><h2 id="faliz-credits-title">Faliz Shooting</h2><p>Developed by Fahad Mohamed</p></div><button class="close" type="button" aria-label="Close credits">×</button></div>
+        <nav class="links" aria-label="Fahad Mohamed's social accounts">
+          <a href="https://www.threads.com/@ard.sing" target="_blank" rel="noopener noreferrer">Threads</a>
+          <a href="https://www.reddit.com/u/gamesiteonline" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a href="https://www.instagram.com/ard.sing" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://whatsapp.com/channel/0029VbChyDUI1rcht5jajL3q" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+          <a href="https://youtube.com/@gamesiteonline?si=2qKZs5YUptHS6cTd" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://my.play/gamesiteonline" target="_blank" rel="noopener noreferrer">Google Play Games</a>
+        </nav>
+        <p class="fine">Original on-screen asset credits are retained in the game.</p>
+      </section>
+      <button class="trigger" type="button" aria-expanded="false" aria-controls="faliz-credits-panel">Developer &amp; Socials</button>
+    </aside>
+    <script>
+      (() => {
+        const root = document.getElementById('faliz-credits');
+        const trigger = root.querySelector('.trigger');
+        const close = root.querySelector('.close');
+        const setOpen = (open) => { root.dataset.open = String(open); trigger.setAttribute('aria-expanded', String(open)); };
+        trigger.addEventListener('click', () => setOpen(root.dataset.open !== 'true'));
+        close.addEventListener('click', () => { setOpen(false); trigger.focus(); });
+        document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+      })();
+    </script>
+  </body>
+</html>
