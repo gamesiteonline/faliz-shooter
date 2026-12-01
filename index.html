@@ -6,14 +6,15 @@
     <meta name="theme-color" content="#0d0a08" />
     <meta name="description" content="Faliz Shooting: an intense browser FPS. Hold the container port through eight waves, build style with headshots and movement kills, upgrade your loadout, and defeat the Warden." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Faliz Shooting" />
+    <meta property="og:title" content="FALIZ SHOOTING" />
     <meta property="og:description" content="Eight waves. One Warden. Kill with style to survive." />
     <meta property="og:image" content="/assets/ui/title_bg.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Faliz Shooting" />
+    <meta name="twitter:title" content="FALIZ SHOOTING" />
     <meta name="twitter:description" content="Eight waves. One Warden. Kill with style to survive." />
     <meta name="twitter:image" content="/assets/ui/title_bg.webp" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="./assets/faliz-mobile.css" />
     <link rel="preload" href="./assets/ui/loading_bg.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="./fonts/ChakraPetch-700.latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./fonts/Figtree-VF.subset.woff2" as="font" type="font/woff2" crossorigin />
@@ -34,9 +35,9 @@
       #faliz-credits .links a:hover,#faliz-credits .links a:focus-visible{border-color:#ff9d42;color:#ffbd71}
       #faliz-credits .fine{margin:12px 0 0;color:#9d8e82;font-size:10px}
     </style>
-    <script type="module" crossorigin src="./assets/index-C7rg9sdK.js"></script>
+    <script type="module" crossorigin src="./assets/faliz-controls-0b78d2488f.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-B-8-1bIf.css">
-    <title>Faliz Shooting</title>
+    <title>FALIZ SHOOTING</title>
   </head>
   <body>
     <div id="boot-ph"></div>
@@ -44,7 +45,7 @@
     <div id="ui"></div>
     <aside id="faliz-credits" aria-label="Developer credits and social links" data-open="false">
       <section class="panel" id="faliz-credits-panel" aria-labelledby="faliz-credits-title">
-        <div class="top"><div><h2 id="faliz-credits-title">Faliz Shooting</h2><p>Developed by Fahad Mohamed</p></div><button class="close" type="button" aria-label="Close credits">×</button></div>
+        <div class="top"><div><h2 id="faliz-credits-title">FALIZ SHOOTING</h2><p>Developed by Fahad Mohamed</p></div><button class="close" type="button" aria-label="Close credits">×</button></div>
         <nav class="links" aria-label="Fahad Mohamed's social accounts">
           <a href="https://www.threads.com/@ard.sing" target="_blank" rel="noopener noreferrer">Threads</a>
           <a href="https://www.reddit.com/u/gamesiteonline" target="_blank" rel="noopener noreferrer">Reddit</a>
@@ -68,5 +69,6 @@
         document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
       })();
     </script>
+    <script src="./assets/faliz-mobile.js"></script>
   </body>
 </html>
